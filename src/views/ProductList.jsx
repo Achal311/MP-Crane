@@ -5,8 +5,8 @@ const ProductList = () => {
     <>
       <div>Product List</div>
       <ul>
-        {productLists.map((products)=> (
-          <li>
+        {productLists.map((products, index)=> (
+          <li key={index}>
             <Link to={`/products/${products.productPath}`}>{products.product}</Link>
           </li>
         ))}

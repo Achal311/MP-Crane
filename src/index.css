@@ -1,3 +1,30 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100dvw;
+  overflow-x: hidden;
+  height: 100%;
+  user-select: none;
+  font-family: "Poppins", sans-serif;
+}
+
+.screen-max-width {
+  margin-inline-start: auto;
+  margin-inline-end: auto;
+  max-width: 1152px;
+}
+
+.active {
+  color: black;
+}
+.active .contact {
+  background-color: black;
+}

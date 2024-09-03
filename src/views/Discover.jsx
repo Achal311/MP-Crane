@@ -7,8 +7,8 @@ const Discover = () => {
     <>
       <div>
         <ul>
-            {discover.map((ele)=>(
-              <li>
+            {discover.map((ele, index)=>(
+              <li key={index}>
                 <Link to={`/discover#${ele.path}`}>{ele.navItem}</Link>
               </li>
             ))}

@@ -8,8 +8,7 @@ function ScrollToAnchor() {
   useEffect(() => {
     if (location.hash) {
       lastHash.current = location.hash.slice(1); 
-    }
-
+    } 
     if (lastHash.current && document.getElementById(lastHash.current)) {
       setTimeout(() => {
         document

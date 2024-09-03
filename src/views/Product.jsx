@@ -6,21 +6,17 @@ import NoDataFound from '../views/NoDataFound';
 
 const Product = () => {
     const {productName} = useParams();
-    const [isProduct, setIsProduct] = useState(false);
     const [productId, setProductId] = useState(-1);
+    const result = productLists.filter(item => item.productPath === productName);
     useEffect(()=>{
         productLists.forEach((element, index) => {
             if(element.productPath == productName){
-                setIsProduct(true);
                 setProductId(index);
             }
         });
     })
   return (
-    isProduct ? 
-        <div>{productLists[productId].product}</div>
-        : <NoDataFound/>
-     
+    result.length>0 ? <div>{productLists[productId]?.product}</div> : <NoDataFound/>
   )
 }
 

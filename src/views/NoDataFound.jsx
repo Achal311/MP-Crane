@@ -5,7 +5,7 @@ const NoDataFound = () => {
   const navigate = useNavigate();
   useEffect(()=>{
     setTimeout(()=>{
-      navigate('/',replace);
+      navigate('/',{replace : true});
     }, 4000);
   })
   return (

@@ -1,26 +1,30 @@
+import { navImg1,navImg2,navImg3,navImg4,navImg5,navImg6,navImg7 } from "./assets";
+
 export const navlists = [
-    {navItem : 'Home', navPath : '/'},
+    {navItem : 'Home', navPath : '/', navlists:[], navImgs : []},
     {navItem : 'Products', navPath : '/products', 
         navlists: [ 
-            {navItem : 'Single girder E.O.T crane'}, 
-            {navItem : 'Double girder E.O.T crane'}, 
-            {navItem : 'Gantry Cranes'},
-            {navItem : 'JIB Cranes'},
-            {navItem : 'Wire Rope Electric Hoist'},
-            {navItem : 'Electric Panels'},
-            {navItem : 'Goods Lift'},
-        ]
+            {navItem : 'Single girder E.O.T crane', navPath : '/products/single-girder-EOT-crane'}, 
+            {navItem : 'Double girder E.O.T crane', navPath : '/products/double-girder-EOT-crane'}, 
+            {navItem : 'Gantry Cranes',  navPath : '/products/gantry-cranes'},
+            {navItem : 'JIB Cranes', navPath : '/products/JIB-cranes'},
+            {navItem : 'Wire Rope Electric Hoist', navPath : '/products/wire-rope-electric-hoist'},
+            {navItem : 'Electric Panels', navPath : '/products/electric-panels'},
+            {navItem : 'Goods Lift', navPath : '/products/goods-lift'},
+        ],
+        navImgs : [navImg1,navImg2,navImg3,navImg4,navImg5,navImg6,navImg7]
     },
     {navItem : 'Discover', navPath : '/discover',
         navlists: [ 
-            {navItem : 'About Us'}, 
-            {navItem : 'Services'}, 
-            {navItem : 'Our Clients'},
-            {navItem : 'Certifications'},
-            {navItem : 'Application'},
-        ]
+            {navItem : 'About Us', navPath : '/discover#about-us',  }, 
+            {navItem : 'Services', navPath : '/discover#services',  }, 
+            {navItem : 'Our Clients', navPath : '/discover#clients', },
+            {navItem : 'Certifications', navPath : '/discover#certifications',},
+            {navItem : 'Application', navPath : '/discover#applications',},
+        ],
+        navImgs : []
     },
-    {navItem : 'Gallery', navPath : '/gallery'},
+    {navItem : 'Gallery', navPath : '/gallery', navlists:[], navImgs : []},
 ];
 
 export const productLists = [ 

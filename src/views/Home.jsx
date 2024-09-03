@@ -1,6 +1,6 @@
 const Home = () => {
   return (
-    <div>Home</div>
+    <div className="bg-black h-dvh">Home</div>
   )
 }
 
