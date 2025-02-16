@@ -21,7 +21,7 @@ const ContactButton = () => {
   const manageMouseLeave = () => {
     timeoutId = setTimeout( () => {
       timeline.current.play();
-    }, 300);
+    }, 250);
   }
   return (
         <div className='rounded-full' onMouseEnter={() => {manageMouseEnter()}} onMouseLeave={() => {manageMouseLeave()}}>

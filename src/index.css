@@ -9,11 +9,11 @@
 }
 
 body {
-  width: 100dvw;
   overflow-x: hidden;
   height: 100%;
   user-select: none;
   font-family: "Poppins", sans-serif;
+  /* cursor: wait; */
 }
 
 .screen-max-width {
@@ -27,4 +27,29 @@ body {
 }
 .active .contact {
   background-color: black;
+}
+
+.glassEffect {
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+@layer utilities {
+  .heading {
+    @apply text-center text-7xl max-[700px]:text-6xl max-[400px]:text-4xl font-semibold;
+  }
+
+  .sub-heading {
+    @apply text-center text-2xl max-[700px]:text-xl;
+  }
+
+  .footer-links-header {
+    @apply text-white text-lg;
+  }
+
+  @media (max-height: 600px) and (min-height: 0px) {
+    .min-height {
+      min-height: 600px;
+    }
+  }
 }

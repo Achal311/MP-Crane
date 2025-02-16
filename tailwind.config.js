@@ -12,13 +12,21 @@ export default {
       },
       colors: {
         blue: "#213981",
+        white: {
+          DEFAULT:"#FFFFFF",
+          100: '#FFFFFF30',
+          900: '#FFFFFF90'
+        },
         grey: {
           DEFAULT: "#00000080",
           100: "#00000070",
           200: "#00000040",
-          300: "#00000010",
+          300: "#00000015",
         },
-        greyBtn : "#2F2F2F",
+        greyBtn : {
+          DEFAULT:"#2F2F2F",
+          100:"#2F2F2F80",
+        },
       },
     },
   },

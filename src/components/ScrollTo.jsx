@@ -18,7 +18,6 @@ function ScrollToAnchor() {
       }, 100);
     }
   }, [location]);
-
   return null;
 }
 

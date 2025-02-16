@@ -3,7 +3,7 @@ import {navlists} from '../utils/constants';
 import ContactButton from './ContactButton';
 import {useState} from 'react';
 import {NavLink} from 'react-router-dom';
-import {motion, AnimatePresence} from 'framer-motion';
+import {motion, AnimatePresence} from 'motion/react';
 import {variants, item, transition, subMenuMobile} from '../styles/navAnim';
 import useMeasure from 'react-use-measure';
 import { ChevronRightIcon, ChevronLeftIcon, ChevronDownIcon } from '@heroicons/react/24/solid'
@@ -19,25 +19,30 @@ const Navbar = () => {
 
   let [ref, {height}] = useMeasure();
   return (
-    <motion.header className='w-full justify-between items-center h-14 bg-white fixed' onMouseEnter={()=> {setIsOpen(true);}} onMouseLeave={()=>{setIsOpen(false); setHoverIndex(-1);}} >
+    <div>
+       <AnimatePresence> 
+      {isOpen && hoverIndex > -1 && (
+        navlists[hoverIndex].navlists.length !=0 && (
+          <motion.div key={isOpen} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={transition(0.4)} className='glassEffect fixed h-screen bg-grey-300 w-full top-0 left-0 z-10'/>
+        )  
+      )}
+      </AnimatePresence> 
+      <motion.header className='w-full justify-between items-center h-14 bg-white fixed z-10' onMouseEnter={()=> {setIsOpen(true);}} onMouseLeave={()=>{setIsOpen(false); setHoverIndex(-1);}} >
       <nav className='flex items-center justify-between screen-max-width h-full px-4 '>
-       
-          <NavLink to='/' onMouseEnter={()=>{setHoverIndex(-1)}}>
-            <img src={logoD} alt="MP crane logo" className='h-10'/>
+          <NavLink draggable="false" to='/' onMouseEnter={()=>{setHoverIndex(-1)}}>
+            <img draggable="false" src={logoD} alt="MP crane logo" className='h-10'/>
           </NavLink>
-       
         <div className='flex gap-8 items-center h-full max-[830px]:hidden'>
           <div className='flex gap-6 items-center text-sm font-medium text-grey'>
               {navlists.map((navlist, index) => (
                 <div key={index} className='h-12 flex items-center'>
-                  <NavLink to={navlist.navPath} className='h-12 flex justify-between gap-2 items-center hover:text-black' onMouseEnter={()=> {setHoverIndex(index); setHoverImageIndex(0);}} onClick={()=> setHoverIndex(-1)}>
+                  <NavLink draggable="false" to={navlist.navPath} className='h-12 flex justify-between gap-2 items-center hover:text-black' onMouseEnter={()=> {setHoverIndex(index); setHoverImageIndex(0);}} onClick={()=> setHoverIndex(-1)}>
                     <span>{navlist.navItem}</span> <motion.span animate={{rotate: hoverIndex == index ? 180 : 0}} transition={transition()}>{navlist.navlists.length>0 && <ChevronDownIcon className='size-3'/>}</motion.span>  
                   </NavLink>
                 </div>
               ))}
-              
           </div>
-          <NavLink to='/contact' className='text-sm' onMouseEnter={()=>{setHoverIndex(-1)}}>
+          <NavLink draggable="false" to='/contact' className='text-sm' onMouseEnter={()=>{setHoverIndex(-1)}}>
               <ContactButton/>
           </NavLink>
           <motion.div animate={{height}} transition={transition(0.6)} className='absolute top-full w-full left-0 overflow-hidden text-grey bg-white'>
@@ -46,11 +51,11 @@ const Navbar = () => {
                     <div ref={ref} className='screen-max-width px-4'>
                           { navlists[hoverIndex].navlists.length !=0 && (
                             <div 
-                             className='flex justify-between items-center pb-4'>
+                              className='flex justify-between items-center pb-4'>
                               <motion.div key={hoverIndex} variants={variants} initial={'closed'} animate={'open'} className='flex flex-col flex-grow m-4'>
                               { navlists[hoverIndex].navlists?.map((navlist, subMenuIndex)=>(
-                                  <NavLink key={subMenuIndex} to={navlist.navPath} className='w-full'>
-                                    <motion.div variants={item} transition={transition()} className='hover:text-black py-1 text-lg font-semibold' onMouseEnter={()=>{setHoverImageIndex(subMenuIndex)}} onClick={()=> setHoverIndex(-1)}>
+                                  <NavLink draggable="false" key={subMenuIndex} to={navlist.navPath} className='w-full'>
+                                    <motion.div variants={item} transition={transition()} className={`hover:text-black py-1 text-lg font-semibold ${hoverIndex == 2 ? 'text-grey' : ''} `} onMouseEnter={()=>{setHoverImageIndex(subMenuIndex)}} onClick={()=> setHoverIndex(-1)}>
                                       {navlist.navItem}
                                     </motion.div>
                                   </NavLink>
@@ -61,8 +66,8 @@ const Navbar = () => {
                                   <motion.div initial={{opacity:0, y: 10}} animate={{opacity:1, y:0}} exit={{opacity:0, y: -10}} transition={{duration: 0.2}}  className='h-60 overflow-hidden'>
                                     <motion.div className='h-auto' transition={transition()} animate={{y:`-${100*(hoverImageIndex/navlists[hoverIndex].navImgs.length)}%`}}>
                                     {navlists[hoverIndex].navImgs.map((src, imgIndex)=>(
-                                      <NavLink to={navlists[hoverIndex].navlists[imgIndex].navPath} key={imgIndex} onClick={()=> setHoverIndex(-1)}>
-                                        <img src={src} alt={navlists[hoverIndex].navlists[imgIndex].navItem} className='h-60' />
+                                      <NavLink draggable="false" to={navlists[hoverIndex].navlists[imgIndex].navPath} key={imgIndex} onClick={()=> setHoverIndex(-1)}>
+                                        <img draggable="false" src={src}  alt={navlists[hoverIndex].navlists[imgIndex].navItem} className='h-60' />
                                       </NavLink>
                                     ))}
                                     </motion.div>
@@ -88,9 +93,10 @@ const Navbar = () => {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }} className='hidden max-[830px]:flex w-7 h-7 absolute top-0 m-6 z-10 cursor-pointer group' onClick={()=>{setIsSubMenuOpenMobile(!isSubMenuOpenMobile);}}><ChevronLeftIcon className='w-6 h-6 group-hover:text-black text-grey'/></motion.div>
-                 )
+                  )
             }
-         </AnimatePresence>
+        </AnimatePresence>
+        
       </nav>
       <motion.div initial={{height:0}} animate={{height : isOpenMobile ? '100dvh' : '0'}} transition={{duration:0.3, delay:0.1}} className='hidden max-[830px]:flex absolute left-0 top-0 w-full overflow-hidden bg-white'>
               <AnimatePresence mode='wait'>
@@ -106,7 +112,7 @@ const Navbar = () => {
                   <motion.div variants={variants} animate={isOpenMobile ? 'openMobile':'closedMobile'} className='flex flex-col gap-4 font-semibold text-2xl'>
                   {
                     navlists[selectedMenuIndexMobile].navlists.map((navlist, index)=>(
-                      <NavLink key={index} className='hover:text-black' to={navlist.navPath} onClick={()=> {setIsOpenMobile(false); setIsMobileButtonActive(false); setTimeout(()=>{setIsSubMenuOpenMobile(false);setIsMobileButtonActive(true);},400)}} >
+                      <NavLink draggable="false" key={index} className='hover:text-black' to={navlist.navPath} onClick={()=> {setIsOpenMobile(false); setIsMobileButtonActive(false); setTimeout(()=>{setIsSubMenuOpenMobile(false);setIsMobileButtonActive(true);},400)}} >
                         <motion.div variants={item} transition={transition()} >{navlist.navItem}</motion.div>
                       </NavLink>
                     ))
@@ -129,19 +135,19 @@ const Navbar = () => {
                 {
                   navlists.map((navlist, index)=>(
                     navlist.navlists.length ==0 ?
-                    <NavLink key={index} to={navlist.navPath} onClick={()=> setIsOpenMobile(false)} >
+                    <NavLink draggable="false" key={index} to={navlist.navPath} onClick={()=> setIsOpenMobile(false)} >
                         <motion.div  variants={item} transition={transition()} className='w-full hover:text-black'>
                           {navlist.navItem}
                         </motion.div>
                     </NavLink> : 
                     <motion.div key={index} variants={item} transition={transition()} onClick={()=>{setSelectedMenuIndexMobile(index); setIsSubMenuOpenMobile(true);}} className='flex justify-between w-full hover:text-black cursor-pointer'>
-                       <span>{navlist.navItem}</span> <span><ChevronRightIcon className='size-4'/></span>
+                        <span>{navlist.navItem}</span> <span><ChevronRightIcon className='size-4'/></span>
                     </motion.div>
                   ))
                 }
                 </motion.div>
                 <motion.div animate={{opacity: isOpenMobile ? 1 : 0, y: isOpenMobile ? 0 : -10}} transition={{duration:0.2, delay: isOpenMobile ? 0.35 : 0}}>
-                  <NavLink to='/contact' className='text-2xl text-center' onClick={()=> setIsOpenMobile(false)}>
+                  <NavLink draggable="false" to='/contact' className='text-2xl text-center' onClick={()=> setIsOpenMobile(false)}>
                   <ContactButton/>
                   </NavLink>
                 </motion.div>
@@ -150,8 +156,9 @@ const Navbar = () => {
               }
               </AnimatePresence>
         </motion.div> 
-    </motion.header>
-    
+      
+      </motion.header>
+    </div>    
   )
 }
 
