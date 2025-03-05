@@ -47,6 +47,10 @@ body {
     @apply text-white text-lg;
   }
 
+  .add-padding {
+    @apply max-[1200px]:px-4
+  }
+
   @media (max-height: 600px) and (min-height: 0px) {
     .min-height {
       min-height: 600px;

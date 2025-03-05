@@ -9,28 +9,42 @@ import { useGSAP } from '@gsap/react';
 
 
 const ClientSection = () => {
-    const slide1 = useRef(null);
-    const slide2 = useRef(null);
+    // const slide1 = useRef(null);
+    // const slide2 = useRef(null);
     let xPercent = 0;
-    useGSAP( () => {
-        if(slide2.current){
-            gsap.set(slide2.current, {x: slide2.current.getBoundingClientRect().width})
-        }
+    // useGSAP( () => {
+    //     if(slide2.current){
+    //         gsap.set(slide2.current, {x: slide2.current.getBoundingClientRect().width})
+    //     }
+    //     requestAnimationFrame(animate);
+    //   }, []);
+    useEffect(() => {
+        gsap.set("#slide2", {x: '100%'})
         requestAnimationFrame(animate);
       }, []);
 
     
 
-    const animate = () => {
+    // const animate = () => {
+    //     if(xPercent > 0){
+    //         xPercent = -100;
+    //     }
+
+    //     if(slide1.current && slide1.current){
+    //         gsap.set(slide1.current, {xPercent: xPercent})
+    //         gsap.set(slide2.current, {xPercent: xPercent})
+    //     }
+        
+    //     requestAnimationFrame(animate);
+    //     xPercent += 0.05;
+    //   };
+
+      const animate = () => {
         if(xPercent > 0){
             xPercent = -100;
         }
-
-        if(slide1.current && slide1.current){
-            gsap.set(slide1.current, {xPercent: xPercent})
-            gsap.set(slide2.current, {xPercent: xPercent})
-        }
-        
+        gsap.set("#slide1", {xPercent: xPercent})
+        gsap.set("#slide2", {xPercent: xPercent})
         requestAnimationFrame(animate);
         xPercent += 0.05;
       };
@@ -39,10 +53,12 @@ const ClientSection = () => {
         <h1 className='heading'>Few of Our CLients</h1>
         <div className='screen-max-width overflow-hidden relative'>
             <Slider 
-            ref={slide1} 
+            id='slide1'
+            // ref={slide1} 
             className='relative'/>
             <Slider 
-            ref={slide2} 
+            id='slide2'
+            // ref={slide2} 
             className='absolute top-0 translate-x-[100%]'/>
         </div>
         <CommonButtonTwo text={'Discover all the companies partnering with use'} buttonText={'Clients'}/>
@@ -50,11 +66,11 @@ const ClientSection = () => {
   )
 }
 
-const Slider = React.forwardRef((props, ref)=>{
+const Slider = (props)=>{
     const { className, ...attributes } = props;
     return(
         <div 
-        ref={ref} 
+        // ref={ref} 
         {...attributes} className={`${className} flex gap-8 min-w-max pr-8`}>
             {
                 clientHome.map((element, index)=>(
@@ -63,5 +79,5 @@ const Slider = React.forwardRef((props, ref)=>{
             }
         </div>
     )
-})
+}
 export default ClientSection

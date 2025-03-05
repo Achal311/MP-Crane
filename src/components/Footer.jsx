@@ -20,7 +20,7 @@ const Footer = () => {
     
   return (
     <div className='min-h-[calc(100vh-3.5rem)] relative bg-black text-white-100'>
-        <div className='screen-max-width h-full px-4 flex flex-col'>
+        <div className='screen-max-width h-full add-padding  flex flex-col'>
             <div className='w-full justify-between flex py-4'>
                 <div>
                     <img draggable='false' src={logoL} alt="" />

@@ -105,7 +105,7 @@ const Cards = ({element}) => {
     <div className='h-full w-60 bg-white rounded-2xl overflow-hidden relative flex flex-col justify-between' onMouseEnter={() => {manageMouseEnter()}} onMouseLeave={() => {manageMouseLeave()}}>
       <p className='p-3 font-semibold'>{element.product}</p>
       <div className='m-3 h-8 flex justify-between items-center'>
-        <p className=' font-semibold'>{element.oneline}</p>
+        <p className=' font-semibold'>{element.detailsPair[0].details}</p>
         <div className='relative h-[100%] aspect-square rounded-full flex items-center justify-center'>
         <div ref={circle} className='h-[20%] w-[20%] bg-black rounded-full'></div>
         <motion.div animate={{opacity : isIconVisible ? 1 : 0}} transition={{duration: 0.2}} className='absolute  h-full w-full flex items-center justify-center opacity-0'>

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import {motion} from 'motion/react';
 
 
-const CommonButton = ({lightButton, buttonText,children, ...attributes}) => {
+const CommonButton = ({lightButton,blueButton, buttonText,children, ...attributes}) => {
     const circle = useRef(null);
     const circleIndicator = useRef(null);
     let timeline = useRef(null);
@@ -33,18 +33,20 @@ const CommonButton = ({lightButton, buttonText,children, ...attributes}) => {
     }
     return (
           <div {...attributes} onMouseEnter={() => {manageMouseEnter()}} onMouseLeave={() => {manageMouseLeave()}}>
-              <div className={`overflow-hidden relative h-full  ${lightButton ? 'bg-white' : 'bg-greyBtn'}  text-white rounded-full`}>
-              <div ref={circle} className={`h-[150%] left-0 w-full top-[100%] ${lightButton ? 'bg-grey-300' : 'bg-black'}  absolute rounded-[50%]`}></div>
-                  <div className={`flex items-center h-full justify-between px-2`}>
-                  <p className={`relative pl-5 pr-2 ${lightButton ? 'text-black' : 'text-white'}`}>{buttonText}</p>
-                  <div className={`relative h-[calc(100%-16px)] aspect-square rounded-full ${lightButton ? 'bg-white' : 'bg-greyBtn'} flex items-center justify-center`}>
-                    <div ref={circleIndicator} className={` h-[20%] w-[20%]  ${lightButton ? 'bg-black' : 'bg-white'} rounded-full`}></div>
-                    <motion.div animate={{opacity : isIconVisible ? 1 : 0}} transition={{duration: 0.2}} className='absolute  h-full w-full flex items-center justify-center opacity-0'>
-                    {
-                        children
-                    }
-                    </motion.div>
-                  </div>
+              <div className={`overflow-hidden relative h-full min-w-fit  ${lightButton ? 'bg-white' : blueButton ?'bg-blue-light' : 'bg-greyBtn'}  text-white rounded-full`}>
+              <div ref={circle} className={`h-[150%] left-0 w-full top-[100%] ${lightButton ? 'bg-grey-300' : blueButton ?'bg-blue' : 'bg-black'}  absolute rounded-[50%]`}></div>
+                  <div className={`flex items-center gap-2 h-full justify-between px-2`}>
+                    <div className='flex-grow flex justify-center'>
+                      <p className={`relative pl-5 pr-2 ${lightButton ? 'text-black' : 'text-white'}`}>{buttonText}</p>
+                    </div>
+                    <div className={`relative h-[calc(100%-16px)] aspect-square rounded-full ${lightButton ? 'bg-white' : blueButton ?'bg-blue-light' : 'bg-greyBtn'} flex items-center justify-center`}>
+                      <div ref={circleIndicator} className={` h-[20%] w-[20%]  ${lightButton ? 'bg-black' : 'bg-white'} rounded-full`}></div>
+                      <motion.div animate={{opacity : isIconVisible ? 1 : 0}} transition={{duration: 0.2}} className='absolute  h-full w-full flex items-center justify-center opacity-0'>
+                      {
+                          children
+                      }
+                      </motion.div>
+                    </div>
                   </div>
               </div>
           </div>

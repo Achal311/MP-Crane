@@ -4,6 +4,7 @@ import {singleGirderCraneImg,doubleGirderCraneImg,gantryCranesImg,JibCranesImg,W
 
 export const clientHome = [ltIcon,railwayIcon,tataIcon,toyotaIcon,jswIcon,tataIcon,toyotaIcon,railwayIcon]
 
+
 export const bgImageCaro = [slider1,slider1,slider1]
 export const socialLogo = [youtubeLogo, facebookLogo,linkedInLogo,instagramLogo];
 
@@ -67,43 +68,161 @@ export const productLists = [
         product : 'Single girder E.O.T crane', 
         productPath : 'single-girder-EOT-crane',
         productImg : singleGirderCraneImg,
-        oneline : 'Capacity upto 10T'
+        carouselImgs : [singleGirderCraneImg,doubleGirderCraneImg,JibCranesImg,doubleGirderCraneImg,singleGirderCraneImg], 
+        detailsPair : [
+            {
+                heading: 'Safe Working Load',
+                details : 'Capacity upto 10T'
+            },
+            {
+                heading: 'Span',
+                details : 'Span Up to 20m'
+            },
+            {
+                heading: 'Height',
+                details : 'Height of Lift Up to 75m'
+            }
+
+        ],
+        description : 'MP Crane is engaged in manufacture and export of Single Girder EOT Cranes includes Material Handling EOT Cranes with capacity ranging from 1 ton to 50 ton. These single girder overhead cranes are fabricated by us keeping into consideration the Indian standards. Dimensionally accurate and functionally superior, these cranes are immensely used in diverse industries for material handling.',
+        
     }, 
     {
         product : 'Double girder E.O.T crane', 
         productPath : 'double-girder-EOT-crane',
         productImg : doubleGirderCraneImg,
-        oneline : 'Capacity upto 10T'
+        carouselImgs: [doubleGirderCraneImg,doubleGirderCraneImg,doubleGirderCraneImg,doubleGirderCraneImg,doubleGirderCraneImg],
+        detailsPair : [
+            {
+                heading: 'Safe Working Load',
+                details : 'Capacity upto 10T'
+            },
+            {
+                heading: 'Span',
+                details : 'Span Up to 20m'
+            },
+            {
+                heading: 'Height',
+                details : 'Height of Lift Up to 75m'
+            }
+
+        ],
+        description : 'MP Crane is engaged in manufacture and export of Single Girder EOT Cranes includes Material Handling EOT Cranes with capacity ranging from 1 ton to 50 ton. These single girder overhead cranes are fabricated by us keeping into consideration the Indian standards. Dimensionally accurate and functionally superior, these cranes are immensely used in diverse industries for material handling.',
+        
     }, 
     {
         product : 'Gantry Cranes', 
         productPath : 'gantry-cranes',
         productImg : gantryCranesImg,
-        oneline : 'Capacity upto 10T'
+        carouselImgs: [gantryCranesImg,gantryCranesImg,gantryCranesImg,gantryCranesImg,gantryCranesImg],
+        detailsPair : [
+            {
+                heading: 'Safe Working Load',
+                details : 'Capacity upto 10T'
+            },
+            {
+                heading: 'Span',
+                details : 'Span Up to 20m'
+            },
+            {
+                heading: 'Height',
+                details : 'Height of Lift Up to 75m'
+            }
+
+        ],
+        description : 'MP Crane is engaged in manufacture and export of Single Girder EOT Cranes includes Material Handling EOT Cranes with capacity ranging from 1 ton to 50 ton. These single girder overhead cranes are fabricated by us keeping into consideration the Indian standards. Dimensionally accurate and functionally superior, these cranes are immensely used in diverse industries for material handling.',
+        
     },
     {
         product : 'JIB Cranes', 
         productPath : 'JIB-cranes',
         productImg : JibCranesImg,
-        oneline : 'Capacity upto 10T'
+        carouselImgs: [JibCranesImg,JibCranesImg,JibCranesImg,JibCranesImg,JibCranesImg],
+        detailsPair : [
+            {
+                heading: 'Safe Working Load',
+                details : 'Capacity upto 10T'
+            },
+            {
+                heading: 'Span',
+                details : 'Span Up to 20m'
+            },
+            {
+                heading: 'Height',
+                details : 'Height of Lift Up to 75m'
+            }
+
+        ],
+        description : 'MP Crane is engaged in manufacture and export of Single Girder EOT Cranes includes Material Handling EOT Cranes with capacity ranging from 1 ton to 50 ton. These single girder overhead cranes are fabricated by us keeping into consideration the Indian standards. Dimensionally accurate and functionally superior, these cranes are immensely used in diverse industries for material handling.',
+        
     },
     {
         product : 'Wire Rope Electric Hoist', 
         productPath : 'wire-rope-electric-hoist',
         productImg : WireRopeElectricHoistImg,
-        oneline : 'Capacity upto 10T'
+        carouselImgs: [WireRopeElectricHoistImg,WireRopeElectricHoistImg,WireRopeElectricHoistImg,WireRopeElectricHoistImg],
+        detailsPair : [
+            {
+                heading: 'Safe Working Load',
+                details : 'Capacity upto 10T'
+            },
+            {
+                heading: 'Span',
+                details : 'Span Up to 20m'
+            },
+            {
+                heading: 'Height',
+                details : 'Height of Lift Up to 75m'
+            }
+
+        ],
+        description : 'MP Crane is engaged in manufacture and export of Single Girder EOT Cranes includes Material Handling EOT Cranes with capacity ranging from 1 ton to 50 ton. These single girder overhead cranes are fabricated by us keeping into consideration the Indian standards. Dimensionally accurate and functionally superior, these cranes are immensely used in diverse industries for material handling.',
+       
     },
     {
         product : 'Electric Panels', 
         productPath : 'electric-panels',
         productImg : ElectricPanelsImg,
-        oneline : 'Capacity upto 10T'
+        carouselImgs: [ElectricPanelsImg,ElectricPanelsImg,ElectricPanelsImg,ElectricPanelsImg],
+        detailsPair : [
+            {
+                heading: 'Safe Working Load',
+                details : 'Capacity upto 10T'
+            },
+            {
+                heading: 'Span',
+                details : 'Span Up to 20m'
+            },
+            {
+                heading: 'Height',
+                details : 'Height of Lift Up to 75m'
+            }
+
+        ],
+        description : 'MP Crane is engaged in manufacture and export of Single Girder EOT Cranes includes Material Handling EOT Cranes with capacity ranging from 1 ton to 50 ton. These single girder overhead cranes are fabricated by us keeping into consideration the Indian standards. Dimensionally accurate and functionally superior, these cranes are immensely used in diverse industries for material handling.',
+        
     },
     {
         product : 'Goods Lift', 
         productPath : 'goods-lift',
         productImg : GoodsLiftImg,
-        oneline : 'Capacity upto 10T'
+        carouselImgs: [GoodsLiftImg,GoodsLiftImg,GoodsLiftImg,GoodsLiftImg,GoodsLiftImg],
+        detailsPair : [
+            {
+                heading: 'Safe Working Load',
+                details : 'Capacity upto 10T'
+            },
+            {
+                heading: 'Span',
+                details : 'Span Up to 20m'
+            },
+            {
+                heading: 'Height',
+                details : 'Height of Lift Up to 75m'
+            }
+
+        ],
+        description : 'MP Crane is engaged in manufacture and export of Single Girder EOT Cranes includes Material Handling EOT Cranes with capacity ranging from 1 ton to 50 ton. These single girder overhead cranes are fabricated by us keeping into consideration the Indian standards. Dimensionally accurate and functionally superior, these cranes are immensely used in diverse industries for material handling.',
     },
 ];
 

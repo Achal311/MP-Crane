@@ -21,7 +21,7 @@ const CommonButtonTwo = ({text, buttonText, ...attributes}) => {
         gsap.to(icon.current, {stroke: '#2F2F2F',color: '#2F2F2F', duration: 0.25, ease: [0.16,1,0.3,1]});
     }
   return (
-    <div {...attributes} className='flex max-[500px]:flex-col justify-center items-center gap-3'>
+    <div {...attributes} className='flex add-padding max-[500px]:flex-col justify-center items-center gap-3'>
         <p className='sub-heading'>{text}</p>
         <div className='flex gap-1 min-w-fit'>
             <div ref={btn} onMouseEnter={() => {manageMouseEnter()}} onMouseLeave={() => {manageMouseLeave()}} 

@@ -1,6 +1,38 @@
+import {galleryImages} from '../utils/assets'
+import {motion,AnimatePresence} from 'motion/react';
+import {useState,useEffect} from 'react';
 const Gallery = () => {
+  const [imageSelected, setImageSelected] = useState(false);
+  const [imageIndex, setImageIndex] = useState(-1);
   return (
-    <div>Gallery</div>
+    <div>
+      {
+        imageSelected && (
+          <AnimatePresence>
+          <div className='fixed bg-grey py-10 h-screen w-screen flex justify-center items-center z-[10]'>
+            <div onClick={()=>{setImageSelected(false)}} className='absolute cursor-pointer rounded-full py-1 px-4 bg-white top-14 font-semibold right-10'>Close</div>
+           
+              <motion.img layoutId={`image-${imageIndex}`}  src={galleryImages[imageIndex]} className='max-h-[90%]' alt="" />
+           
+          </div>
+          </AnimatePresence>
+        )
+      }
+      <div className='screen-max-width add-padding pt-14'>
+      <div className='my-4'>
+        <h1 className='heading py-5'>MP Cranes Gallery</h1>
+        <h2 className='sub-heading max-w-[1000px] mx-auto'>Dive into the MP Cranes experience. Explore our image gallery and get inspired by the power and precision of our cranes.</h2>
+      </div>
+      <div className='columns-2 md:columns-3 lg:columns-4  gap-4 my-10'>
+        {
+            galleryImages.map((path, index)=> (
+              <motion.div layoutId={`image-${index}`} key={index} className='overflow-hidden mb-4'>
+                <motion.img whileHover={{scale:1.05, transition:{duration:0.2}}}  onClick={()=>{setImageSelected(true); setImageIndex(index)}} src={path} className='cursor-pointer'  alt="" />
+              </motion.div>
+        ))}
+      </div>
+      </div>
+    </div>
   )
 }
 
