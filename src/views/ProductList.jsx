@@ -2,10 +2,10 @@ import {productLists} from '../utils/constants'
 import {Link} from 'react-router-dom';
 import gsap from 'gsap';
 import { useEffect, useRef } from 'react';
+import Transition from '/src/components/Transition';
 
 const ProductList = () => {
   return (
-    <>
       <div className='screen-max-width pt-14'>
         <div className='my-4'>
         <h1 className='heading py-5'>Unwavering Performance</h1>
@@ -20,7 +20,6 @@ const ProductList = () => {
           ))}
         </div>
       </div>
-    </>
   )
 }
 

@@ -1,8 +1,9 @@
 import {singleGirderCraneImg,doubleGirderCraneImg,gantryCranesImg,JibCranesImg,WireRopeElectricHoistImg,
     ElectricPanelsImg,GoodsLiftImg, slider1, trustImg,experienceImg,successImg ,jswIcon,ltIcon , railwayIcon,
-     tataIcon ,toyotaIcon,youtubeLogo, facebookLogo,linkedInLogo,instagramLogo, mailLogo,mapLogo,gstLogo,callLogo} from "./assets";
+     tataIcon ,toyotaIcon,youtubeLogo, facebookLogo,linkedInLogo,instagramLogo, mailLogo,mapLogo,gstLogo,callLogo,aboutImg2} from "./assets";
 
 export const clientHome = [ltIcon,railwayIcon,tataIcon,toyotaIcon,jswIcon,tataIcon,toyotaIcon,railwayIcon]
+export const clientDiscover = [ltIcon,railwayIcon,tataIcon,toyotaIcon,ltIcon,jswIcon,tataIcon,toyotaIcon,railwayIcon, ltIcon,railwayIcon,tataIcon,toyotaIcon,jswIcon,tataIcon,toyotaIcon,railwayIcon]
 
 
 export const bgImageCaro = [slider1,slider1,slider1]
@@ -17,12 +18,14 @@ export const homeCards = [
     {
         heading : 'Download the MP Cranes Catalogue.',
         content: 'Dive Deeper into Exceptional Service & Industry-Leading Solutions.',
-        button : 'DOWNLOAD'
+        button : 'DOWNLOAD',
+        link : ''
         },
     {
         heading : 'Where Innovation Meets Expertise', 
         content: 'Learn more about MP crane and services we provide.',
-        button : 'LEARN MORE'
+        button : 'LEARN MORE',
+        link : '/discover#services' 
     }]
 
 export const navlists = [
@@ -45,7 +48,7 @@ export const navlists = [
             {navItem : 'Services', navPath : '/discover#services',  }, 
             {navItem : 'Our Clients', navPath : '/discover#clients', },
             {navItem : 'Certifications', navPath : '/discover#certifications',},
-            {navItem : 'Application', navPath : '/discover#applications',},
+            {navItem : 'Applications', navPath : '/discover#applications',},
         ],
         navImgs : []
     },
@@ -227,10 +230,43 @@ export const productLists = [
 ];
 
 export const discover = [
-    {navItem : 'About Us', path : 'about-us'}, 
-    {navItem : 'Services', path : 'services'}, 
-    {navItem : 'Our Clients', path : 'clients'},
-    {navItem : 'Certifications', path : 'certifications'},
-    {navItem : 'Application', path : 'applications'},
+    {navItem : 'About Us', path : '#about-us'}, 
+    {navItem : 'Services', path : '#services'}, 
+    {navItem : 'Our Clients', path : '#clients'},
+    {navItem : 'Certifications', path : '#certifications'},
+    {navItem : 'Applications', path : '#applications'},
 ];
 
+export const services = [
+    {heading : 'Crane Selection and Installation',image:aboutImg2, content : 'We take the guesswork out of crane selection. Our experts will work closely with you to understand your lifting requirements, recommend the most suitable crane type (single girder EOT, double girder EOT, or Goliath/Gantry), and handle the entire installation process.'},
+    {heading : 'Control System Selection',image:aboutImg2, content : "We offer a variety of control system options to match your specific needs and budget. Our team will guide you in choosing the most appropriate system for your crane's usage."},
+    {heading : 'Structural Design',image:aboutImg2, content : 'Our experienced engineers will design the supporting structures for your crane, including gantry rails, girders, and columns. We also design monorails and supports for electric hoists, ensuring optimal functionality and safety.'},
+    {heading : 'Power and Cabling Solutions',image:aboutImg2, content : 'Our services encompass selecting and sizing down shop leads, cable reeling drums, and cables for your crane. We will also design and recommend the most economical routing for incoming cables and protective equipment, considering your workshop layout.'},
+    {heading : 'Turnkey Project Management',image:aboutImg2, content : 'For a truly seamless experience, we offer complete turnkey project management. This includes everything from design and consultation to shed and building construction, project supervision, equipment supply, installation, testing, commissioning, and final handover.'},
+]
+
+
+export const clientList = [
+    "Acme Corporation", "Globex Industries", "Wayne Enterprises", "Stark Industries", "Oscorp", 
+    "Umbrella Corporation", "Cyberdyne Systems", "Initech", "Weyland-Yutani", "Hooli",
+    "Soylent Corp", "Wonka Industries", "Gekko & Co", "Dunder Mifflin", "Tyrell Corporation",
+    "BiffCo", "Duff Brewery", "Gringotts Bank", "Monsters, Inc.", "Zorg Industries",
+    "Bluth Company", "Pied Piper", "LexCorp", "Clamp Enterprises", "Virtucon",
+    "E Corp", "Goliath National Bank", "Oceanic Airlines", "Massive Dynamic", "Roxxon Energy",
+    "Veidt Enterprises", "Delos Incorporated", "Jurassic Park", "Cybertronics", "Spacely Sprockets",
+    "Cogswell Cogs", "Rich Industries", "Yoyodyne Propulsion", "Sirius Cybernetics", "Polybius",
+    "Big Kahuna Burger", "Los Pollos Hermanos", "Paper Street Soap Co.", "Rekall Inc.", "Nordic Airlines",
+    "Yutani Corporation", "Vought International", "Hyperion Systems", "Vandelay Industries", "Prestige Worldwide",
+    "GeneCo", "ACME Labs", "Buy n Large", "MegaCorp", "Omni Consumer Products",
+    "Globo Gym", "Happy Toyz", "TCRI", "TGRI", "CyberLife",
+    "Aperture Science", "Black Mesa", "Bendini, Lambert & Locke", "Grayson Global", "Syndicate",
+    "Silver Shamrock", "Nakatomi Corporation", "Elysium", "Virtucon Industries", "Multi-National United",
+    "Tricell", "Tessier-Ashpool", "Typhon Corporation", "Meditech", "HAL Systems",
+    "Wolfram & Hart", "RDA Corporation", "Shinra Electric Power Company", "Hyperdyne Systems", "Blue Sun Corporation",
+    "Dharma Initiative", "Kumite Corporation", "Petrox Oil", "Izon Corporation", "MetaCorp",
+    "Octan Corporation", "Dinoco", "Duff Corporation", "Jupiter Mining Corporation", "Novicorp",
+    "Vanilla Sky Inc.", "Future Industries", "Mighty Steel Leg Enterprises", "Goldstein & Co.", "Quantum Corp",
+    "Sinclair Pharma", "Prometheus Labs", "Sunshine Desserts", "Kruger Industrial Smoothing", "Harmont & Blaine",
+    "Zanatos Enterprises", "Spade & Archer", "Shady Industries", "Rust-eze", "Gekko & Co 2.0"
+  ];
+  

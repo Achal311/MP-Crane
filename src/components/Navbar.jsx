@@ -36,7 +36,7 @@ const Navbar = () => {
           <div className='flex gap-6 items-center text-sm font-medium text-grey'>
               {navlists.map((navlist, index) => (
                 <div key={index} className='h-12 flex items-center'>
-                  <NavLink draggable="false" to={navlist.navPath} className='h-12 flex justify-between gap-2 items-center hover:text-black' onMouseEnter={()=> {setHoverIndex(index); setHoverImageIndex(0);}} onClick={()=> setHoverIndex(-1)}>
+                  <NavLink draggable="false" to={navlist.navPath} className='navbar h-12 flex justify-between gap-2 items-center hover:text-black' onMouseEnter={()=> {setHoverIndex(index); setHoverImageIndex(0);}} onClick={()=> setHoverIndex(-1)}>
                     <span>{navlist.navItem}</span> <motion.span animate={{rotate: hoverIndex == index ? 180 : 0}} transition={transition()}>{navlist.navlists.length>0 && <ChevronDownIcon className='size-3'/>}</motion.span>  
                   </NavLink>
                 </div>
@@ -54,7 +54,7 @@ const Navbar = () => {
                               className='flex justify-between items-center pb-4'>
                               <motion.div key={hoverIndex} variants={variants} initial={'closed'} animate={'open'} className='flex flex-col flex-grow m-4'>
                               { navlists[hoverIndex].navlists?.map((navlist, subMenuIndex)=>(
-                                  <NavLink draggable="false" key={subMenuIndex} to={navlist.navPath} className='w-full'>
+                                  <NavLink draggable="false" key={subMenuIndex} to={navlist.navPath} className='w-full navbar'>
                                     <motion.div variants={item} transition={transition()} className={`hover:text-black py-1 text-lg font-semibold ${hoverIndex == 2 ? 'text-grey' : ''} `} onMouseEnter={()=>{setHoverImageIndex(subMenuIndex)}} onClick={()=> setHoverIndex(-1)}>
                                       {navlist.navItem}
                                     </motion.div>

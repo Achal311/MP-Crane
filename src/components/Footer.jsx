@@ -2,7 +2,7 @@ import {logoL,videoTn} from '../utils/assets';
 import {navlists,socialLogo, contact} from '../utils/constants';
 import CommonButton from './CommonButton';
 import { ArrowUpRightIcon} from '@heroicons/react/24/solid';
-import {NavLink} from 'react-router-dom';
+import {NavLink, Link} from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import useMeasure from 'react-use-measure';
 import {motion} from 'motion/react';
@@ -19,7 +19,7 @@ const Footer = () => {
       }, []);
     
   return (
-    <div className='min-h-[calc(100vh-3.5rem)] relative bg-black text-white-100'>
+    <div className='min-h-[calc(100vh-3.5rem)] z-[7] relative bg-black text-white-100'>
         <div className='screen-max-width h-full add-padding  flex flex-col'>
             <div className='w-full justify-between flex py-4'>
                 <div>
@@ -58,15 +58,15 @@ const Footer = () => {
                     <div className='flex flex-col gap-1'>
                         {
                             navlists.map((item, index)=>(
-                                <NavLink draggable='false' to={item.navPath} key={index}>
-                                    <div className='text-white-900 hover:text-white' >{item.navItem}</div>
+                                <NavLink className='footer text-white-900' draggable='false' to={item.navPath} key={index}>
+                                    <div className='hover:text-white' >{item.navItem}</div>
                                 </NavLink>
                             ))
                         }
                     </div>
                 </div>
                 <div>
-                    <div className='footer-links-header'><p>Discover</p></div>
+                    <Link draggable='false' to={navlists[2].navPath}><div className='footer-links-header'><p>Discover</p></div></Link>
                     <div className='flex flex-col gap-1'>
                         {
                             navlists[2].navlists.map((item, index)=>(
@@ -78,19 +78,19 @@ const Footer = () => {
                     </div>
                 </div>
                 <div>
-                    <div className='footer-links-header'><p>Products</p></div>
+                    <Link draggable='false' to={navlists[1].navPath}><div className='footer-links-header'><p>Products</p></div></Link>
                     <div className='flex flex-col gap-1'>
                         {
                             navlists[1].navlists.map((item, index)=>(
-                                <NavLink draggable='false' to={item.navPath} key={index}>
-                                    <div className='text-white-900 hover:text-white'>{item.navItem}</div>
+                                <NavLink className='footer text-white-900' draggable='false' to={item.navPath} key={index}>
+                                    <div className=' hover:text-white'>{item.navItem}</div>
                                 </NavLink>
                             ))
                         }
                     </div>
                 </div>
                 <div>
-                    <div className='footer-links-header mb-1'><p>Contact</p></div>
+                    <Link draggable='false' to='/contact'><div className='footer-links-header mb-1'><p>Contact</p></div></Link>
                     <div>
                         <ContactElement className='text-white-900 hover:text-white' icon={contact['mapLogo']}>
                             {

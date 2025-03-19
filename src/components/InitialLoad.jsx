@@ -51,8 +51,6 @@ const InitialLoad = () => {
             <img ref={logo} className='absolute -translate-y-[120%] h-20' src={faviconIcon} alt="" />
             <span ref={second} className='translate-y-full'>NE INDIA</span>
         </div>
-        
-        
     </motion.div>
   )
 }

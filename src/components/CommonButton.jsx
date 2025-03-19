@@ -9,25 +9,36 @@ const CommonButton = ({lightButton,blueButton, buttonText,children, ...attribute
     let timeline = useRef(null);
     let timeoutId = null; 
     const [isIconVisible , setIsIconVisible] = useState(false);
+
     useEffect( () => {
       timeline.current = gsap.timeline({paused: true})
       timeline.current
         .to(circle.current, {top: "100%", scale: 1, duration: 0}, "initial")
         .to(circle.current, {top: "-25%", scale: 1.2, duration: 0.3, ease: "power3.in"}, "enter")
         .to(circle.current, {top: "-150%", scale: 1, duration: 0.25}, "exit");
+      
+        return () => {
+          clearTimeout(timeline.current);
+        };
     }, []);
   
     const manageMouseEnter = () => {
+      if (!circleIndicator.current) return;
       if(timeoutId) clearTimeout(timeoutId);
       timeline.current.tweenFromTo('enter', 'exit');
-      gsap.to(circleIndicator.current, {height : '100%', width: '100%', duration : 0.25, ease: [0.16,1,0.3,1]});
+      if (circleIndicator.current) {
+        gsap.to(circleIndicator.current, {height : '100%', width: '100%', duration : 0.25, ease: [0.16,1,0.3,1]});
+      }
+      
       setIsIconVisible(true);
     }
   
     const manageMouseLeave = () => {
         timeoutId = setTimeout( () => {
         timeline.current.play();
-        gsap.to(circleIndicator.current, {height : '20%', width: '20%', duration : 0.25, ease: [0.16,1,0.3,1]});
+        if (circleIndicator.current) {
+          gsap.to(circleIndicator.current, {height : '20%', width: '20%', duration : 0.25, ease: [0.16,1,0.3,1]});
+        }
         setIsIconVisible(false);
       }, 250);
     }

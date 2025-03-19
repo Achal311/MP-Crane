@@ -2,22 +2,16 @@ import { useParams } from "react-router-dom"
 import {productLists} from '../utils/constants'
 import {gridIcon} from '/src/utils/assets';
 import CommonButton from '/src/components/CommonButton';
+import Transition from '/src/components/Transition';
 import { useEffect, useState } from "react";
 import {Link} from 'react-router-dom';
 import { ChevronRightIcon, ArrowDownTrayIcon, PencilSquareIcon } from '@heroicons/react/24/solid'
-
 import NoDataFound from '../views/NoDataFound';
 
 const Product = () => {
     const {productName} = useParams();
     const [imageIndex, setImageIndex] = useState(0);
-    // const result = productLists.filter(item => item.productPath === productName);
     const product = productLists.find(item => item.productPath === productName);
-  //   useEffect(() => {
-  //     const index = productLists.findIndex(item => item.productPath === productName);
-  //     setProductId(index);
-  // }, [productName]);
-   
   return product ? (
     <div className="screen-max-width add-padding min-[1030px]:h-screen pt-14 flex flex-col">
       <div className="flex items-center justify-between py-5">
@@ -40,7 +34,7 @@ const Product = () => {
           <div className="flex justify-center items-center">
           <img draggable='false' className="border-black border" src={product.carouselImgs[imageIndex]} alt="" />
           </div>
-          <div className="flex w-full mt-5 justify-center max-h-20 h-20 gap-5 bg-red-500">
+          <div className="flex w-full mt-5 justify-center max-h-20 h-20 gap-5 ">
             {
               product.carouselImgs.map((img,index)=>(
                 <img draggable='false' className={`border ${imageIndex == index ? 'border-black':''} h-20 w-24`} onClick={()=>{setImageIndex(index)}} key={index} src={img} alt="" />

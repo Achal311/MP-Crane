@@ -12,6 +12,7 @@
   "dependencies": {
     "@gsap/react": "^2.1.1",
     "@heroicons/react": "^2.1.5",
+    "@studio-freight/lenis": "^1.0.42",
     "motion": "^11.12.0",
     "popmotion": "^11.0.5",
     "react": "^18.3.1",

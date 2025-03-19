@@ -5,7 +5,7 @@ import {NavLink} from 'react-router-dom';
 import CommonButton from '../CommonButton';
 import { ArrowUpRightIcon} from '@heroicons/react/24/solid';
 import { wrap } from 'popmotion';
-import gsap from 'gsap';
+
 import { useGSAP } from '@gsap/react';
 
 const Landing = ({hasAnimated,setHasAnimated}) => {

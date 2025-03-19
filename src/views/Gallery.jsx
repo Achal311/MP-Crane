@@ -1,9 +1,14 @@
 import {galleryImages} from '../utils/assets'
 import {motion,AnimatePresence} from 'motion/react';
 import {useState,useEffect} from 'react';
+
+import Transition from '/src/components/Transition';
+
 const Gallery = () => {
   const [imageSelected, setImageSelected] = useState(false);
   const [imageIndex, setImageIndex] = useState(-1);
+  const [hoveredIndex, setHoveredIndex] = useState(-1);
+  
   return (
     <div>
       {
@@ -27,7 +32,7 @@ const Gallery = () => {
         {
             galleryImages.map((path, index)=> (
               <motion.div layoutId={`image-${index}`} key={index} className='overflow-hidden mb-4'>
-                <motion.img whileHover={{scale:1.05, transition:{duration:0.2}}}  onClick={()=>{setImageSelected(true); setImageIndex(index)}} src={path} className='cursor-pointer'  alt="" />
+                <motion.img onHoverStart={() => setHoveredIndex(index)} onHoverEnd={() => setHoveredIndex(-1)} animate={hoveredIndex === index ? { scale: 1.15, transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } } : { scale: 1, transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] } }}  onClick={()=>{setImageSelected(true); setImageIndex(index)}} src={path} className='cursor-pointer'  alt="" />
               </motion.div>
         ))}
       </div>

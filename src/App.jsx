@@ -10,27 +10,27 @@ import Contact from './views/Contact';
 import NoDataFound from './views/NoDataFound';
 import {Routes, Route, useLocation } from "react-router-dom";
 import { useEffect, useState } from 'react';
-
-
-
+import {AnimatePresence} from 'motion/react';
 
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [hasAnimated, setHasAnimated] = useState(false);
   const location = useLocation();
+  
   useEffect(()=>{
     setTimeout(()=>
       { 
         setIsLoading(false);
-        // document.body.style.cursor = 'default';
       },
     1300);
-  });
+  },[]);
   return (
       <>
+      <Navbar/>
+      <AnimatePresence mode="wait">
+        {/* <ScrollToTop/> */}
         <ScrollTo/>
-        <Navbar/>
-        <Routes>
+        <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home hasAnimated={hasAnimated} setHasAnimated={setHasAnimated} isLoading={isLoading} setIsLoading={setIsLoading}/>} />
           <Route path="/products" element={<ProductList/>} />
           <Route path="/products/:productName" element={<Product/>}/>
@@ -40,6 +40,7 @@ const App = () => {
           <Route path="*" element={<NoDataFound/>} />
         </Routes>
         <Footer/>
+      </AnimatePresence>
       </>
     )
 }

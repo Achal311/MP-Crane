@@ -4,73 +4,66 @@ import {clientHome} from '/src/utils/constants.js';
 import { useRef,useEffect } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-
+import {Link} from "react-router-dom";
 
 
 
 const ClientSection = () => {
-    // const slide1 = useRef(null);
-    // const slide2 = useRef(null);
-    let xPercent = 0;
-    // useGSAP( () => {
-    //     if(slide2.current){
-    //         gsap.set(slide2.current, {x: slide2.current.getBoundingClientRect().width})
-    //     }
-    //     requestAnimationFrame(animate);
-    //   }, []);
-    useEffect(() => {
-        gsap.set("#slide2", {x: '100%'})
-        requestAnimationFrame(animate);
-      }, []);
-
+    const slide1Ref = useRef(null);
+    const slide2Ref = useRef(null);
+    const animationFrameId = useRef(null); // Store animation frame ID
+    let xPercent = 0; 
     
-
-    // const animate = () => {
-    //     if(xPercent > 0){
-    //         xPercent = -100;
-    //     }
-
-    //     if(slide1.current && slide1.current){
-    //         gsap.set(slide1.current, {xPercent: xPercent})
-    //         gsap.set(slide2.current, {xPercent: xPercent})
-    //     }
-        
-    //     requestAnimationFrame(animate);
-    //     xPercent += 0.05;
-    //   };
-
-      const animate = () => {
-        if(xPercent > 0){
-            xPercent = -100;
+      useEffect(() => {
+        if (slide2Ref.current) {
+            gsap.set(slide2Ref.current, { x: "100%" });
         }
-        gsap.set("#slide1", {xPercent: xPercent})
-        gsap.set("#slide2", {xPercent: xPercent})
-        requestAnimationFrame(animate);
-        xPercent += 0.05;
-      };
+        
+        const animate = () => {
+            if (xPercent > 0) {
+                xPercent = -100;
+            }
+
+            if (slide1Ref.current && slide2Ref.current) {
+                gsap.set(slide1Ref.current, { xPercent: xPercent });
+                gsap.set(slide2Ref.current, { xPercent: xPercent });
+            }
+
+            xPercent += 0.05;
+            animationFrameId.current = requestAnimationFrame(animate);
+        };
+
+        animationFrameId.current = requestAnimationFrame(animate);
+
+        return () => {
+            if (animationFrameId.current) {
+                cancelAnimationFrame(animationFrameId.current); // ✅ Cleanup animation loop
+            }
+        };
+    }, []);
   return (
     <div className='min-height relative py-20 flex flex-col items-center gap-10'>
         <h1 className='heading'>Few of Our CLients</h1>
         <div className='screen-max-width overflow-hidden relative'>
             <Slider 
-            id='slide1'
-            // ref={slide1} 
+            ref={slide1Ref} 
             className='relative'/>
             <Slider 
-            id='slide2'
-            // ref={slide2} 
+            ref={slide2Ref} 
             className='absolute top-0 translate-x-[100%]'/>
         </div>
+        <Link draggable = 'false' to={'/discover#clients'}>
         <CommonButtonTwo text={'Discover all the companies partnering with use'} buttonText={'Clients'}/>
+        </Link>
     </div>
   )
 }
 
-const Slider = (props)=>{
+const Slider = React.forwardRef((props,ref)=>{
     const { className, ...attributes } = props;
     return(
         <div 
-        // ref={ref} 
+        ref={ref} 
         {...attributes} className={`${className} flex gap-8 min-w-max pr-8`}>
             {
                 clientHome.map((element, index)=>(
@@ -79,5 +72,5 @@ const Slider = (props)=>{
             }
         </div>
     )
-}
+})
 export default ClientSection

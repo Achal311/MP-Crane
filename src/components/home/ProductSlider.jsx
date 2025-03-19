@@ -1,14 +1,16 @@
 import CommonButton from '../CommonButton';
 import {productLists} from '/src/utils/constants.js';
-import { ArrowUpRightIcon, ChevronRightIcon, ChevronLeftIcon} from '@heroicons/react/24/solid';
+import { ArrowUpRightIcon,ArrowLeftIcon,ArrowRightIcon} from '@heroicons/react/24/solid';
 import gsap from 'gsap';
 import { useEffect, useRef, useState } from 'react';
-import {motion} from 'motion/react';
+import {motion, useInView} from 'motion/react';
 import {Link} from 'react-router-dom';
 
 const ProductSlider = () =>{
   const track = useRef(null);
   const [subtractedValue, setSubtractedValue] = useState(3);
+  const containerRef = useRef(null);
+  const isInView = useInView(containerRef, { once: false, margin: "-25% 0px" });
 
   useEffect(() => {
     const updateSubtractedValue = () => {
@@ -37,49 +39,76 @@ const ProductSlider = () =>{
   }
   return (
     <div className='min-h-[700px] max-md:h-dvh md:h-dvh relative pt-14'>
-      <div className='flex flex-col h-full p-10 justify-center items-center gap-4'>
+      <div ref={containerRef} className='flex flex-col h-full p-10 justify-center items-center gap-4'>
         <div>
-          <h1 className='heading'>Our Products</h1>
-          <h2 className='sub-heading'>Built to Last, Engineered to Perform.</h2>
+          <motion.h1
+          initial={{ opacity: 0, y:40 }}
+          animate={isInView ? { opacity: 1, y:0 } : {}}
+          transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
+           className='heading'>Our Products</motion.h1>
+          <motion.h2
+          initial={{ opacity: 0, y:40 }}
+          animate={isInView ? { opacity: 1, y:0 } : {}}
+          transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1], delay:0.15 }}
+           className='sub-heading'>Built to Last, Engineered to Perform.</motion.h2>
         </div>
-        <div className='min-h-[394px] relative bg-grey-300 rounded-3xl flex flex-grow w-[55rem] max-[1024px]:w-[38.75rem] max-[720px]:w-[22.5rem] justify-center'>
+        <motion.div
+        initial={{ opacity: 0, scale:0.5 }}
+        animate={isInView ? { opacity: 1, scale:1 } : {}}
+        transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+         className='min-h-[394px] relative bg-grey-300 rounded-3xl flex flex-grow w-[55rem] max-[1024px]:w-[38.75rem] max-[720px]:w-[22.5rem] justify-center'>
           <div className='flex items-center justify-between w-full p-3'>
-            <div className={`h-8 w-8 ${count !=0 ? 'bg-greyBtn cursor-pointer': ''} rounded-full `}>
+            <motion.div
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.2, ease: [0.76, 0, 0.24, 1], delay:0.6 }}
+             className={`h-8 w-8 ${count !=0 ? 'bg-greyBtn cursor-pointer': ''} rounded-full `}>
               {
                 count !=0 && (
-                  <ChevronLeftIcon onClick={()=>{setCount(count-1);left()}} className='text-white stroke-white stroke-2 p-2'/>
+                  <ArrowLeftIcon onClick={()=>{setCount(count-1);left()}} className='text-white stroke-white stroke-2 p-2'/>
                 )
               }
               
-            </div>
-            <div  className={`h-8 w-8 ${count < last ? 'bg-greyBtn cursor-pointer': ''} rounded-full `}>
+            </motion.div>
+            <motion.div initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.3, ease: [0.76, 0, 0.24, 1], delay:0.6 }} className={`h-8 w-8 ${count < last ? 'bg-greyBtn cursor-pointer': ''} rounded-full `}>
               {
                 count < last && (
-                  <ChevronRightIcon onClick={()=>{setCount(count+1); right()}} className='text-white stroke-white stroke-2 p-2'/>
+                  <ArrowRightIcon onClick={()=>{setCount(count+1); right()}} className='text-white stroke-white stroke-2 p-2'/>
                 )
               }
            
-            </div>
+            </motion.div>
           </div>
           <div className='w-[47.5rem] max-[1024px]:w-[31.25rem] max-[720px]:w-[15rem] absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex py-6 h-full overflow-hidden'>
             <div ref={track} className={`flex gap-5`}>
               {
                 productLists.map((element, index)=>(
-                  <Link to={`/products/${element.productPath}`} key={index} draggable='false' >
-                    <Cards  element={element}/>
-                  </Link>
+                  <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.3, delay: 0.45 + (index * 0.2), ease:[0.76, 0, 0.24, 1] }}
+                  >
+                    <Link to={`/products/${element.productPath}`}  draggable='false' >
+                      <Cards  element={element}/>
+                    </Link>
+                  </motion.div>
                 ))
               }
             </div>
           </div>
-        </div>
-        <div className='p-2'>
+        </motion.div>
+        <motion.div initial={{ opacity: 0, y:40 }}
+          animate={isInView ? { opacity: 1, y:0 } : {}}
+          transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1], delay:0.85 }} className='p-2'>
           <Link to={'/products'} draggable='false' >
             <CommonButton buttonText={'VIEW ALL'} className='rounded-full w-max h-12 max-[900px]:h-10 max-md:mt-2 '>
               <ArrowUpRightIcon className='text-black stroke-black h-[40%]'/>
             </CommonButton>
           </Link>
-        </div>
+        </motion.div>
       </div>
     </div>
   )

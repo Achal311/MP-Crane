@@ -34,6 +34,11 @@ import grid from "/assets/images/logo/gridIcon.svg";
 
 import statsPageImage from "/assets/images/statsPageImage.png";
 import videoBg from "/assets/images/videobg.jpg";
+import about1 from "/assets/images/about1.jpg";
+import about2 from "/assets/images/about2.jpg";
+import star from "/assets/images/starSvg.svg";
+import certificate from "/assets/images/certificate.jpg";
+import certificate2 from "/assets/images/certificate2.jpg";
 
 import gallery1 from "/assets/images/gallery/1.jpg";
 import gallery2 from "/assets/images/gallery/2.jpg";
@@ -50,7 +55,34 @@ import gallery12 from "/assets/images/gallery/12.jpg";
 import gallery13 from "/assets/images/gallery/13.jpg";
 import gallery14 from "/assets/images/gallery/14.jpg";
 
+import metal from "/assets/images/applications/metal.jpg";
+import Warehousing from "/assets/images/applications/Warehousing.jpg";
+import agriculture from "/assets/images/applications/agriculture.jpeg";
+import automobile from "/assets/images/applications/automobile.jpeg";
+import Tunnel from "/assets/images/applications/Tunnel.jpg";
+import ShipBuilding from "/assets/images/applications/Ship-Building.jpg";
+import RenewableEnergy from "/assets/images/applications/Renewable-Energy.jpg";
+import PharmaIndustries from "/assets/images/applications/Pharma-Industries.jpg";
+import industry from "/assets/images/applications/industry.jpeg";
+import RailwayTechnology from "/assets/images/applications/Railway-Technology.jpg";
 
+
+import video from "/assets/companyVideo.mp4";
+
+export const applications = [
+    {name: 'Application', img :metal },
+    {name: 'Application', img :Warehousing },
+    {name: 'Application', img :agriculture },
+    {name: 'Application', img :automobile },
+    {name: 'Application', img :Tunnel },
+    {name: 'Application', img :ShipBuilding },
+    {name: 'Application', img :RenewableEnergy },
+    {name: 'Application', img : PharmaIndustries},
+    {name: 'Application', img :industry },
+    {name: 'Application', img :RailwayTechnology },
+]
+
+export const companyVideo = video;
 
 export const youtubeLogo = youtube;
 export const instagramLogo = instagram;
@@ -84,12 +116,17 @@ export const statsImage = statsPageImage;
 export const faviconIcon = favicon;
 
 export const videoTn = videoBg;
+export const aboutImg = about1;
+export const aboutImg2 = about2;
+export const starIcon = star;
 
 export const jswIcon = jsw;
 export const ltIcon = lt;
 export const railwayIcon = railway;
 export const tataIcon = tata;
 export const toyotaIcon = toyota;
+
+export const certifications = [certificate,certificate2];
 
 export const galleryImages = [
     gallery1,

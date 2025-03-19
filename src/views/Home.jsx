@@ -6,9 +6,9 @@ import ClientSection from '../components/home/ClientSection';
 import { useEffect, useState } from 'react';
 import {AnimatePresence} from 'motion/react';
 import InitialLoad from "../components/InitialLoad";
+import Transition from '/src/components/Transition';
 
-
-const Home = ({ hasAnimated,setHasAnimated,isLoading, setIsLoading }) => {
+const Home = ({ hasAnimated,setHasAnimated,isLoading}) => {
   // const [isLoading, setIsLoading] = useState(true);
   useEffect(()=>{
     // setTimeout(()=>
@@ -18,16 +18,18 @@ const Home = ({ hasAnimated,setHasAnimated,isLoading, setIsLoading }) => {
     // 1300);
   });
   return (
-    <>
-     <AnimatePresence mode='wait'>
+    <div>
+        <div>
+          <AnimatePresence mode='wait'>
           {isLoading && <InitialLoad/>}
-      </AnimatePresence>
-      <Landing hasAnimated={hasAnimated} setHasAnimated={setHasAnimated}/>
-      <StatsPage/>
-      <ProductSlider/>
-      <VideoSection/>
-      <ClientSection/>
-    </>
+          </AnimatePresence>
+        </div>
+        <Landing hasAnimated={hasAnimated} setHasAnimated={setHasAnimated}/>
+        <StatsPage/>
+        <ProductSlider/>
+        <VideoSection/>
+        <ClientSection/>
+    </div>
   )
 }
 
