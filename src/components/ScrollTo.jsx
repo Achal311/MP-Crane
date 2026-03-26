@@ -26,7 +26,7 @@ function ScrollToAnchor() {
   useEffect(() => {
     if (lenis.current) {
       lenis.current.scrollTo(0, {
-        duration: 1, // Adjust the speed of scroll // Custom easing
+        duration: 0.75, // Adjust the speed of scroll // Custom easing
       });
     }
   }, [location.pathname]); 
@@ -39,7 +39,7 @@ function ScrollToAnchor() {
 
     if (targetElement) {
       setTimeout(() => {
-        lenis.current.scrollTo(targetElement); // Adjust offset if needed
+        lenis.current.scrollTo(targetElement, {duration:0.7}); // Adjust offset if needed
         lastHash.current = "";
       }, 100);
     }

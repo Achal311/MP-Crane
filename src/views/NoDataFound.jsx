@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect } from "react";
 import { replace, useNavigate } from "react-router-dom";
 
 const NoDataFound = () => {
@@ -8,9 +8,7 @@ const NoDataFound = () => {
   //     navigate('/',{replace : true});
   //   }, 4000);
   // })
-  return (
-    <div className='h-screen bg-black'>NoDataFound</div>
-  )
-}
+  return <div className="h-screen flex">NoDataFound</div>;
+};
 
-export default NoDataFound
+export default NoDataFound;

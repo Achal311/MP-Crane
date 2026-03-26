@@ -22,3 +22,23 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Vite specific
+.vite/
+# If you use Vitest for testing
+/coverage
+
+# Environment variables (CRITICAL)
+# These often contain API keys; never push them!
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# TypeScript (if you use it)
+*.tsbuildinfo
+
+# Optional: Build folder for specific hosts
+# Some people use 'out' instead of 'dist'
+dist/

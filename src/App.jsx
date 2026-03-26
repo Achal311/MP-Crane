@@ -11,6 +11,8 @@ import NoDataFound from './views/NoDataFound';
 import {Routes, Route, useLocation } from "react-router-dom";
 import { useEffect, useState } from 'react';
 import {AnimatePresence} from 'motion/react';
+import InitialLoad from "../src/components/InitialLoad";
+
 
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -21,26 +23,31 @@ const App = () => {
     setTimeout(()=>
       { 
         setIsLoading(false);
+        setHasAnimated(true);
       },
-    1300);
+    1700);
   },[]);
   return (
       <>
+      <AnimatePresence mode='wait'>
+          {isLoading && <InitialLoad/>}
+      </AnimatePresence>
       <Navbar/>
       <AnimatePresence mode="wait">
-        {/* <ScrollToTop/> */}
-        <ScrollTo/>
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Home hasAnimated={hasAnimated} setHasAnimated={setHasAnimated} isLoading={isLoading} setIsLoading={setIsLoading}/>} />
-          <Route path="/products" element={<ProductList/>} />
-          <Route path="/products/:productName" element={<Product/>}/>
-          <Route path="/discover" element={<Discover/>} />
-          <Route path="/gallery" element={<Gallery/>} />
-          <Route path="/contact" element={<Contact/>} />
-          <Route path="*" element={<NoDataFound/>} />
-        </Routes>
-        <Footer/>
+        <div key={location.pathname}>
+          <ScrollTo />
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<Home hasAnimated={hasAnimated} setHasAnimated={setHasAnimated}/>} />
+            <Route path="/products" element={<ProductList/>} />
+            <Route path="/products/:productName" element={<Product/>}/>
+            <Route path="/discover" element={<Discover/>} />
+            <Route path="/gallery" element={<Gallery/>} />
+            <Route path="/contact" element={<Contact/>} />
+            <Route path="*" element={<NoDataFound/>} />
+          </Routes>
+        </div>
       </AnimatePresence>
+      <Footer/>
       </>
     )
 }

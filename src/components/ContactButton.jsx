@@ -26,7 +26,7 @@ const ContactButton = () => {
   return (
         <div className='rounded-full' onMouseEnter={() => {manageMouseEnter()}} onMouseLeave={() => {manageMouseLeave()}}>
             <div className='contact overflow-hidden relative bg-greyBtn text-white px-6 py-2 rounded-full'>
-                <p className='relative z-10'>Contact</p>
+                <p className='relative z-10'>Contact Us</p>
                 <div ref={circle} className='h-[150%] left-0 w-full top-[100%] bg-black absolute rounded-[50%]'></div>
             </div>
         </div>
